@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arrisya's World | Gallery</title>
+    <link rel="icon" type="image/jpg" href="abc.png">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap');
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-image: url('sunflower5.avif');
+            background-attachment: fixed; background-size: cover; background-position: center;
+            margin: 0; padding: 0; 
+        }
+
+        /* ================= TRANSITION LOADING SCREEN================= */
+        #page-transition {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #FFF9E6; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 999999;
+            transition: opacity 0.5s ease;
+        }
+        .loading-sunflower { font-size: 100px; animation: spin 1.5s linear infinite; }
+        .loading-text { font-family: 'Playfair Display', serif; color: #222; font-size: 24px; margin-top: 20px; letter-spacing: 1px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* ================= HEADER & NAV (SAME WITH OTHER PAGES) ================= */
+        header {
+            background-color: rgba(255, 249, 230, 0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; align-items: center; padding: 20px 0 10px 0; position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .logo-container span { font-size: 30px; }
+        .logo-container h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #222; margin: 0; }
+        .header-divider { width: 80%; height: 2px; background-color: #FFD700; margin-bottom: 15px; }
+        nav { margin-bottom: 10px; display: flex; gap: 30px; }
+        nav a { color: #333; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; padding-bottom: 5px; font-family: Arial; transition: 0.3s;}
+        nav a:hover, nav a.active { color: #C2185B; border-bottom: 2px solid #C2185B; }
+
+        .main-container { 
+            background-color: rgba(255, 255, 255, 0.95); width: 85%; max-width: 1100px;
+            margin: 40px auto; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .page-title { font-family: 'Playfair Display', serif; font-size: 36px; color: #222; text-align: center; border-bottom: 3px solid #FFD700; padding-bottom: 10px; margin-bottom: 20px;}
+        .gallery-intro { text-align: center; font-size: 16px; line-height: 1.8; color: #444; max-width: 800px; margin: 0 auto 40px auto; font-style: italic;}
+
+        h2 { color: #222; margin-top: 50px; text-align: center; font-size: 26px; text-transform: uppercase; letter-spacing: 2px; font-family: 'Playfair Display', serif; margin-bottom: 20px;}
+
+        /* ================= GALLERY GRID ================= */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px;
+        }
+        .gallery-item {
+            background-color: #FFF9E6; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 3px solid #FFD700; 
+            transition: transform 0.3s, box-shadow 0.3s; /* Transition Effect */
+        }
+        .gallery-item:hover { 
+            transform: scale(1.05); /* Zoom when hover */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .gallery-item img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .gallery-caption {
+            padding: 15px; font-family: Arial, sans-serif; font-size: 14px; color: #333; text-align: center; background-color: #FFF9E6;
+        }
+
+        .divider { border-top: 2px dashed #ccc; margin: 40px 0; }
+/* BUTTON NEXT (TO PAGE THE END) */
+        .button-container { display: flex; justify-content: space-between; margin-top: 60px; border-top: 1px solid #ddd; padding-top: 30px;}
+        .nav-btn { background-color: #222; color: #FFD700; text-decoration: none; padding: 15px 30px; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; border-radius: 5px;}
+        .nav-btn:hover { background-color: #FFD700; color: #222; }
+
+     /* ================= EXTRA IMPROVEMENTS ================= */
+
+/* Better sizing for all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+        footer { background-color: rgba(20, 20, 20, 0.95); color: #ffffff; text-align: center; padding: 15px; font-size: 13px; font-family: Arial; margin-top: 40px;}
+    </style>
+</head>
+<body>
+
+    <div id="page-transition">
+        <div class="loading-sunflower">🌻</div>
+        <h2 class="loading-text">Loading Arrisya World...</h2>
+    </div>
+
+    <header>
+        <div class="logo-container"><span>🌻</span><h1>Arrisya's World</h1><span>🌻</span></div>
+        <div class="header-divider"></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="background.html">Background</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html">Experience</a>
+            <a href="gallery.html" class="active">Gallery</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <h1 class="page-title">Photo Gallery</h1>
+        
+        <p class="gallery-intro">
+            "Arrisya loves capturing moments wherever she goes. She enjoys taking photos of beautiful places and finding aesthetic views in everyday life. This gallery is a collection of her favorite memories, travels, and random beautiful shots."
+        </p>
+
+        <h2>✨ Her Memories</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="bestie.jpg" alt="Memory 1"><div class="gallery-caption">A fun day out with her best friend.</div></div>
+            <div class="gallery-item"><img src="birthday.jpg" alt="Memory 2"><div class="gallery-caption">Celebrating a special birthday.</div></div>
+            <div class="gallery-item"><img src="study5.jpg" alt="Memory 3"><div class="gallery-caption">Late night study session.</div></div>
+            <div class="gallery-item"><img src="memory.jpg" alt="Memory 4"><div class="gallery-caption">Unforgettable moments.</div></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>✈️ Travel</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="damai2.jpg" alt="Travel 1"><div class="gallery-caption">The beautiful beach in Kuching.</div></div>
+            <div class="gallery-item"><img src="city2.jpg" alt="Travel 2"><div class="gallery-caption">City lights and buildings.</div></div>
+            <div class="gallery-item"><img src="mount2.jpg" alt="Travel 3"><div class="gallery-caption">A peaceful mountain view.</div></div>
+            <div class="gallery-item"><img src="explore.jpg" alt="Travel 4"><div class="gallery-caption">Exploring new places.</div></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>🌸 Aesthetic Photos</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="butterfly.jpg" alt="Aesthetic 1"><div class="gallery-caption">A beautiful butterfly in the garden.</div></div>
+            <div class="gallery-item"><img src="sunset5.jpg" alt="Aesthetic 2"><div class="gallery-caption">Sunset by the window.</div></div>
+            <div class="gallery-item"><img src="sunflower6.jpg" alt="Aesthetic 3"><div class="gallery-caption">Beautiful flowers in the garden.</div></div>
+            <div class="gallery-item"><img src="library.jpg" alt="Aesthetic 4"><div class="gallery-caption">The calm and quiet library.</div></div>
+        </div>
+
+        <div class="divider"></div>
+<h2>📸 Random Shots</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="gojo.jpg" alt="Random 1"><div class="gallery-caption">Real.</div></div>
+            <div class="gallery-item"><img src="lizard.jpg" alt="Random 2"><div class="gallery-caption">Two lizards hugging like long-lost friends.</div></div>
+            <div class="gallery-item"><img src="kitty.jpg" alt="Random 3"><div class="gallery-caption">Random cat on the street</div></div>
+            <div class="gallery-item"><img src="uitm6.jpg" alt="Random 4"><div class="gallery-caption">Melting like an icecream under the sun.🥵</div></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <button onclick="alert('Thank you for viewing Arrisya\'s gallery!')" class="nav-btn">Say Hello 👋</button>
+        </div>
+
+        <div class="button-container">
+            <a href="experience.html" class="nav-btn">← Prev: Experience</a>
+            <a href="ending.html" class="nav-btn">Next: The End →</a> <!-- Ending Button -->
+        </div>
+    </div>
+
+    <footer>
+        <p style="margin: 0; text-align: center;">&copy; 2026 Fiona Arabela Anak Welly | Student ID: 2024278378 | Last Updated: 25 November 2026</p>
+    </footer>
+
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const transition = document.getElementById('page-transition');
+                if(transition) {
+                    transition.style.opacity = '0';
+                    setTimeout(function() { transition.style.display = 'none'; }, 500); 
+                }
+            }, 800); 
+        });
+
+        document.querySelectorAll('nav a, .nav-btn, .btn-link, .back-btn, .btn-click-fav').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href') && this.getAttribute('href') !== '#') {
+                    e.preventDefault(); 
+                    const targetUrl = this.href;
+                    const transition = document.getElementById('page-transition');
+                    transition.style.display = 'flex';
+                    transition.style.opacity = '1';
+                    setTimeout(function() { window.location.href = targetUrl; }, 800); 
+                }
+            });
+        });
+    </script>
+</body>
+</html>

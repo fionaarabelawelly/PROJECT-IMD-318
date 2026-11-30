@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arrisya's World | The End</title>
+    <link rel="icon" type="image/jpg" href="abc.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap');
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-image: url('image/sunflower1.avif'); /* Use Sunflower Background */
+            background-attachment: fixed; background-size: cover; background-position: center;
+            margin: 0; padding: 0; 
+            display: flex; justify-content: center; align-items: center; height: 100vh;
+            overflow: hidden; /* Elakkan scroll */
+        }
+
+        /* DARK OVERLAY TO MAKE TEXT CLEAR */
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(255, 249, 230, 0.85); /* Warna krim separa telus */
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 20px; box-sizing: border-box;
+        }
+
+        /* SUNFLOWER ANIMATION ROUND AND BECOME BIGGER*/
+        .animated-sunflower {
+            font-size: 100px;
+            animation: spinAndPulse 3s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+        }
+        @keyframes spinAndPulse {
+            0% { transform: scale(0.9) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(10deg); }
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif; font-size: 48px; color: #C2185B; margin: 0 0 20px 0;
+            letter-spacing: 2px;
+        }
+
+        .message {
+            font-size: 18px; color: #444; max-width: 600px; line-height: 1.8; margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .btn-restart {
+            background-color: #222; color: #FFD700; padding: 15px 40px; text-decoration: none;
+            font-size: 16px; font-weight: bold; border-radius: 30px; transition: 0.3s;
+            border: 2px solid #222; letter-spacing: 2px;
+        }
+        .btn-restart:hover {
+            background-color: #FFD700; color: #222; border: 2px solid #FFD700;
+        }
+
+        footer {
+            position: absolute; bottom: 20px; width: 100%; text-align: center;
+            color: #000000; font-size: 15px; font-family: Arial;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay">
+        <!-- SUNFLOWER ANIMATION-->
+        <div class="animated-sunflower">🌻</div>
+        
+        <h1 class="title">The End of Arrisya's World</h1>
+        
+        <p class="message">
+            "Every story has an ending, but every ending is just a new beginning. Thank you for taking the time to explore Arrisya's little world. Remember to always bloom beautifully, live freely, and enjoy every little moment."
+        </p>
+
+        <a href="index.html" class="btn-restart">Back to Homepage →</a>
+    </div>
+
+    <footer>
+        <p style="margin: 0;">&copy; 2026 Fiona Arabela Anak Welly | Student ID: 2024278378 | Last Updated: 25 November 2026 </p>
+    </footer>
+
+</body>
+</html>

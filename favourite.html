@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arrisya's World | Favourites</title>
+    <link rel="icon" type="image/jpg" href="abc.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap');
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-image: url('sw7.jpg'); 
+            background-attachment: fixed; background-size: cover; background-position: center;
+            margin: 0; padding: 0; 
+        }
+
+        /* ================= TRANSITION FOR LOADING SCREEN ================= */
+        #page-transition {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #FFF9E6; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 999999;
+            transition: opacity 0.5s ease;
+        }
+        .loading-sunflower { font-size: 100px; animation: spin 1.5s linear infinite; }
+        .loading-text { font-family: 'Playfair Display', serif; color: #222; font-size: 24px; margin-top: 20px; letter-spacing: 1px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* ================= HEADER & NAV ================= */
+       
+        /* MAIN BOX FOR EVERY FAVOURITES */
+.fav-box {
+    background-color: #ffffff;
+    border: 2px solid #FFD700; /* Straight yellow line  */
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* HOVER EFFECT FOR MAIN BOX*/
+.fav-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* PHOTO IN THE BOX*/
+.fav-box img.content-img {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+/* HOVER EFFECT FOR PHOTO(ZOOM) */
+.fav-box img.content-img:hover {
+    transform: scale(1.05);
+}
+
+/* FOR SONG(SAME LONG) */
+.audio-box-new {
+    display: flex;
+    align-items: stretch;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.song-left-new, .song-right-new {
+    flex: 1;
+    min-width: 300px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+        header {
+            background-color: rgba(255, 249, 230, 0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; align-items: center; padding: 20px 0 10px 0; position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .logo-container span { font-size: 30px; }
+        .logo-container h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #222; margin: 0; }
+        .header-divider { width: 80%; height: 2px; background-color: #FFD700; margin-bottom: 15px; }
+        nav { margin-bottom: 10px; display: flex; gap: 30px; }
+        nav a { color: #333; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; padding-bottom: 5px; font-family: Arial; transition: 0.3s;}
+        nav a:hover, nav a.active { color: #C2185B; border-bottom: 2px solid #C2185B; }
+
+        .main-container { 
+            background-color: rgba(255, 255, 255, 0.95); width: 75%; max-width: 900px;
+            margin: 40px auto; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .page-title { font-family: 'Playfair Display', serif; font-size: 36px; color: #222; text-align: center; border-bottom: 3px solid #FFD700; padding-bottom: 10px; margin-bottom: 30px;}
+
+        .anchor-menu { text-align: center; margin: 30px 0; background: #FFF9E6; padding: 15px; border-radius: 5px; border: 1px solid #FFD700; font-family: Arial; }
+        .anchor-menu a { margin: 0 8px; color: #222; font-weight: bold; text-decoration: none; text-transform: uppercase; font-size: 13px; transition: 0.3s;}
+        .anchor-menu a:hover { color: #C2185B; }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: #222; margin-top: 50px; margin-bottom: 20px; border-left: 5px solid #FFD700; padding-left: 15px; scroll-margin-top: 120px;}
+        p { color: #444; line-height: 1.8; font-size: 16px; text-align: center;}
+        
+        /* IMAGE SIZE */
+        .content-img {
+            display: block;
+            margin: 20px auto;
+            width: 200px;
+            max-width: 100%;
+            height: 200;
+            border-radius: 10px;
+            border: 4px solid #FFD700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            object-fit: cover;
+        }
+        .content-img:hover { transform: scale(1.05); }
+        
+        /* HER HOBBIES*/
+        .her hobbies { background-color: white; border: 2px dashed #FFD700; padding: 25px; border-radius: 10px; list-style-type: none; }
+        .her hobbies ul { margin-bottom: 20px; font-size: 16px; position: relative; padding-left: 40px; line-height: 1.6;}
+        .her hobbies ul::before { content: "."; position: absolute;left: 0; top: 2px; font-size: 20px;}
+
+        /* Movie and Artist images */
+        .content-img-normal,
+        .char-img {
+            display: block;
+            margin: 20px auto;
+            width: 300px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 4px solid #FFD700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            object-fit: cover;
+        }
+        .char-img:hover { transform: scale(1.05); }
+
+        .char-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .char-gallery:hover { transform: scale(1.05); }
+
+        .char-gallery img {
+            width: 200px;
+            height: 200px;
+            max-width: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 4px solid #FFD700;
+        }
+        .char-gallery img:hover { transform: scale(1.05); }
+
+        /* Game image and video size */
+        #game + p + div img,
+        #game + p + div video {
+            width: 320px !important;
+            height: 220px !important;
+            max-width: 100%;
+            object-fit: cover;
+        }
+
+        .audio-box { background-color: #FFF9E6; align-items: strectch; padding: 30px; border-radius: 10px; border: 2px dashed #FFD700; margin-top: 20px;}
+        .song-container { display: flex; align-items: center; gap: 40px; justify-content: center; flex-wrap: wrap;}
+        .song-left { text-align: center; }
+        .song-img { width: 250px; border-radius: 10px; border: 4px solid #222; margin-bottom: 15px;}
+        .song-right { background-color: white; padding: 25px; border-radius: 10px; border-left: 5px solid #FFD700; max-width: 400px;}
+        .song-right p { font-style: italic; font-family: 'Times New Roman', Times, serif; text-align: left; font-size: 16px;}
+
+        /* BACK TO BACKGROUND BUTTON */
+        .back-container { text-align: center; margin-top: 50px; border-top: 1px solid #ddd; padding-top: 30px;}
+        .back-btn { background-color: #222; color: #FFD700; text-decoration: none; padding: 15px 40px; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; border-radius: 5px; display: inline-block; cursor: pointer;}
+        .back-btn:hover { background-color: #FFD700; color: #222; }
+
+        #backToTop {
+            display: none; position: fixed; bottom: 80px; right: 30px; z-index: 99;
+            background-color: #FFD700; color: #222; border: none; outline: none; cursor: pointer;
+            padding: 15px; border-radius: 50%; font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s;
+        }
+        #backToTop:hover { background-color: #222; color: #FFD700; }
+
+
+       /* ================= EXTRA IMPROVEMENTS ================= */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+
+h2[id], .fav-box {
+    scroll-margin-top: 180px; /* Tukar nilai ni jika perlu (contoh: 150px atau 200px) */
+}
+
+        footer { background-color: rgba(20, 20, 20, 0.95); color: #ffffff; text-align: center; padding: 15px; font-size: 13px; margin-top: 40px;}
+
+        
+ </style>
+</head>
+<body>
+
+    <!--TRANSITION LOADING SCREEN -->
+    <div id="page-transition">
+        <div class="loading-sunflower">🌻</div>
+        <h2 class="loading-text">Loading Arrisya World...</h2>
+    </div>
+
+    <header>
+        <div class="logo-container"><span>🌻</span><h1>Arrisya's World</h1><span>🌻</span></div>
+        <div class="header-divider"></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="background.html" class="active">Background</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html">Experience</a>
+            <a href="gallery.html">Gallery</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <h1 class="page-title">Her Favourite Things</h1>
+
+        <div class="anchor-menu">
+            <p style="text-align: center; margin-top: 0; font-size: 14px; text-transform: uppercase;"><b>Jump to:</b></p>
+            <a href="#food & drink">🍔 Food & Drink</a> | 
+            <a href="#hobby">🎨 Hobbies</a> | 
+            <a href="#movie">🎬 Movie</a> | 
+            <a href="#game">🎮 Game</a> | 
+            <a href="#artist">🎤 Artist</a> | 
+            <a href="#character">🦸‍♀️ Character</a> | 
+            <a href="#song">🎵 Song</a>
+        </div>
+        
+        <div class="fav-box" id="food & drink">
+         <h2 style="margin-top: 0; border:none; padding: 0; text-align:center;">🍔 Her Favorite Food & Drink</h2>
+        <p>She really loves to eat <b>Nasi Lemak</b> and drink <b>Tea</b>. It is the best food and refreshing drink ever!</p>
+        <img src="nasi-lemak.jpg" alt="Nasi Lemak" class="content-img">
+        <img src="tea2.jpg" alt="Tea" class="content-img">
+      </div>
+
+        <div class="fav-box">
+        <h2 id="hobby"style="margin-top: 0; border:none; padding: 0; text-align:center;">🎨 Her Hobbies</h2>
+        <ul class="her hobbies">
+            <ul>•Reading <b>romance</b> novel🩷</ul>
+            <ul>•Playing <b>badminton</b>🏸</ul>
+            <ul>•Watching <b>action</b> movie🥋</ul>
+        </ul>
+        <div class="char-gallery">
+            <img src="novel.jpg" alt="Novel" class="content-img">
+            <img src="badminton.jpg" alt="Badminton" class="content-img">
+            <img src="actionmovie.png" alt="Movie" class="content-img" >
+        </div>
+      </div>
+
+        <div class="fav-box" id="movie"> 
+        <h2 style="margin-top: 0; border:none; padding: 0; text-align:center;">🎬 Her Favorite Movie</h2>
+        <!-- THUMBNAIL LINK -->
+<p>Her favorite movie is <b>Spider-Man: No Way Home</b>. She loves the action and the emotional story!</p>
+
+<!-- Photo with Tag <a> so can be click -->
+<a href="https://www.imdb.com/title/tt10872600/" target="_blank">
+    <img src="spiderman.jpg" alt="Favorite Movie" class="char-img" style="cursor: pointer;" title="Click to view on IMDb">
+</a>
+
+<p style="text-align: center;">You can read more about the movie on <a href="https://www.imdb.com" target="_blank" style="color: #C2185B; font-weight: bold;">IMDb (External Link)</a>.</p>
+</div>
+
+<!-- GAME SECTION -->
+<div class="fav-box" id="game">
+<h2 style="margin-top: 0; border:none; padding: 0; text-align:center;">🎮 Her Favorite Game</h2>
+<p>She loves playing <b>Need for Speed: Most Wanted</b>. She enjoys the thrilling racing and open-world action!</p>
+
+<!-- PHOTO ARRANGEMENT & BESIDE VIDEO-->
+<div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+    
+    <!-- GAME PHOTO SECTION-->
+    <div>
+        <a href="https://store.steampowered.com/app/1262560/Need_for_Speed_Most_Wanted/" target="_blank">
+            <!-- Make sure file need4speed.jpg (Have number 4) -->
+            <img src="need4speed.jpg" alt="Favorite Game" class="content-img" style="width: 400px; height: 250px; object-fit: cover; border-radius: 5px; border: 4px solid #FFD700; cursor: pointer;" title="Click to view on Steam">
+        </a>
+    </div>
+
+    <!-- VIDEO PLAYER -->
+    <div>
+        <!-- Ensure filename is n4svideo.mp4 -->
+        <video controls width="400" height="250" style="border-radius: 5px; border: 4px solid #FFD700; object-fit: cover;">
+            <source src="n4svideo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+</div>
+
+<p style="text-align: center;">You can find the game on <a href="https://store.steampowered.com/app/1262560/Need_for_Speed_Most_Wanted/" target="_blank" style="color: #C2185B; font-weight: bold;">Steam (External Link)</a>.</p>
+</div>
+
+<!-- ARTIST SECTION -->
+<div class="fav-box" id="artist"> 
+<h2 style="margin-top: 0; border:none; padding: 0; text-align:center;" >🎤 Her Favourite Artist</h2>
+<p>
+    She is a huge fan of <b>Selena Gomez</b>. Besides loving her beautiful voice and catchy songs, Arrisya admires Selena because of her kind heart. She is inspired by how Selena stays strong through her struggles and how she actively supports mental health awareness.
+</p>
+
+<!-- SELENA PHOTO(Can click to the Youtube) -->
+<a href="https://www.youtube.com/@SelenaGomez" target="_blank">
+    <img src="selena7.jpg" alt="Favourite Artist" class="char-img" style="cursor: pointer;" title="Click to watch her music videos">
+</a>
+
+<p style="text-align: center; font-size: 16px; margin-top: 15px;">
+    Listen to her songs on 
+    <a href="https://open.spotify.com/artist/0C8ZW7ezQVs4URX5aX7Kqx" target="_blank" style="color: #C2185B; font-weight: bold;">Spotify</a> | 
+    Watch her music videos on 
+    <a href="https://www.youtube.com/@SelenaGomez" target="_blank" style="color: #C2185B; font-weight: bold;">YouTube</a>
+</p>
+
+<p style="text-align: center; font-size: 16px;">
+    Follow her on Instagram: 
+    <a href="https://www.instagram.com/selenagomez" target="_blank" style="color: #C2185B; font-weight: bold;">@selenagomez</a>
+</p>
+</div>
+
+ <!-- CHARACTER SECTION -->
+<div class="fav-box" id="character">
+<h2 style="margin-top: 0; border:none; padding: 0; text-align:center;">🦸‍♀️ Her Favourite Character</h2>
+<p>She really loves <b>Spider-Man</b>. She thinks he is a cool and relatable superhero.</p>
+
+<!-- Gallery Photo & GIF  -->
+<div class="char-gallery">
+    <!-- Comic Photo -->
+    <a href="https://www.marvel.com/comics/characters/1009610/spider_man" target="_blank">
+        <img src="spiderman3.jpg" alt="Spider-Man Comic" style="cursor: pointer;" title="Click to read his comics">
+    </a>
+    
+    <!-- GIF Animation -->
+    <img src="sp.gif" alt="Spider-Man GIF">
+</div>
+
+<!-- Link to Comic -->
+<p style="text-align: center; font-size: 16px; margin-top: 20px;">
+    Read his amazing comics on 
+    <a href="https://www.marvel.com/comics/characters/1009610/spider_man" target="_blank" style="color: #C2185B; font-weight: bold;">Marvel Comics (External Link)</a>.
+   </p>
+</div>
+
+<!-- SONG SECTION -->
+<div class="fav-box" 
+class="audio-box" style="background-color: #ffffff; padding: 40px; border-radius: 10px; border: 2px dashed #FFD700; scroll-margin-top: 100px;">
+    <h2 id="song" style="margin-top: 0; border:none; padding: 0; text-align:center;">🎵 Her Favourite Song</h2>
+        
+    <p style="text-align: center; color: #666; font-size: 15px; font-style: italic; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">
+    She loves to listen to <b>Viva La Vida</b> by <b>Coldplay</b>.Besides the epic melody, she loves this song because of its deep meaning. It tells a beautiful story about how life and power can change in an instant.
+    </p>
+
+    <!-- 2 COLUMN ARRANGEMENT -->
+    <div style="display: flex; align-items: stretch; justify-content: center; gap: 40px; flex-wrap: wrap;">
+        
+        <!-- LEFT COLUMN: PLAYER CARD (LIKE TELEPHONE PHOTO) -->
+        <div style="width: 300px; background-color: #F2FOEB; padding: 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border-left: 5px solid #FFD700; text-align: center;">
+            
+            <!-- ALBUM PHOTO (SQUARE) -->
+            <div style="width: 100%; height: 220px; background-color: #FAF0CA; border-radius: 10px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px;">
+                <img src="vivalavida.jpg" alt="Viva La Vida Album" style="width: 100%; height: 100%; object-fit: contain; background-color: #f0f0f0; border-radius: 8px;">
+            </div>
+            
+            <!-- TITLE & ARTIST -->
+            <h3 style="margin: 0 0 5px 0; font-size: 18px; color: #222; font-family: Arial, sans-serif;">Viva La Vida</h3>
+            <p style="margin: 0 0 20px 0; color: #888; font-size: 13px; font-family: Arial, sans-serif;">Coldplay</p>
+
+            <!-- PROGRESS BAR & TIME  -->
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #555; font-family: Arial, sans-serif; margin-bottom: 15px;">
+                <span id="currTime">0:00</span>
+                <input type="range" id="seekSlider" value="0" min="0" max="100" style="width: 65%; accent-color: #FFD700; cursor: pointer;">
+                <span id="totalTime">0:00</span>
+            </div>
+
+            <!-- CONTROL BUTTON -->
+            <div style="display: flex; align-items: center; justify-content: center; gap: 25px;">
+                <!-- Butang Shuffle (Hiasan) -->
+                <span style="color: #FFD700; font-size: 18px; cursor: pointer;">🔀</span>
+                
+                <!-- Button Play -->
+                <button id="playBtn" onclick="togglePlay()" style="width: 50px; height: 50px; border-radius: 50%; border: none; background-color: #FFD700; color: #111; font-size: 20px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);">
+                    ▶
+                </button>
+                
+                <!-- Next Button (Decoration) -->
+                <span style="color: #FFD700; font-size: 18px; cursor: pointer;">⏭</span>
+            </div>
+
+            <audio id="myAudio">
+                <source src="Coldplay - Viva La Vida (Official Video) (1).mp3" type="audio/mpeg">
+            </audio>
+
+                <p>
+                <a href="https://www.youtube.com/results?search_query=Coldplay+Viva+La+Vida"
+                   target="_blank">
+                    Listen to the song🎵
+                </a>
+            </p>
+        </div>
+
+        <!-- RIGHT COLUMN: LYRIC -->
+        <div style="width: 320px; height: 400px; background-color: #FFFDF5; padding: 30px; border-radius: 10px; border-left: 5px solid #FFD700; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: flex-start;">
+            <h4 style="color: #C2185B; margin-top: 0; margin-bottom: 20px; font-family: Arial, sans-serif; text-transform: uppercase; text-align: center; font-size: 16px;">Lyrics: "Viva La Vida🎶"</h4>
+<p style="font-style: italic; color: #444; font-family: 'Times New Roman', Times, serif; font-size: 16px; line-height: 1.8; margin: 0; text-align: center;">
+                I used to rule the world<br>
+                Seas would rise when I gave the word<br>
+                Now in the morning, I sleep alone<br>
+                Sweep the streets I used to own<br><br>
+                I hear Jerusalem bells a-ringin'<br>
+                Roman Cavalry choirs are singin'<br>
+                Be my mirror, my sword and shield<br>
+                My missionaries in a foreign field
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT FOR CUSTOM PLAYER -->
+<script>
+    const audio = document.getElementById("myAudio");
+    const playBtn = document.getElementById("playBtn");
+    const seekSlider = document.getElementById("seekSlider");
+    const currTime = document.getElementById("currTime");
+    const totalTime = document.getElementById("totalTime");
+
+    function togglePlay() {
+        if (audio.paused) {
+            audio.play();
+            playBtn.innerHTML = "⏸";
+        } else {
+            audio.pause();
+            playBtn.innerHTML = "▶";
+        }
+    }
+
+    audio.addEventListener("timeupdate", () => {
+        const current = audio.currentTime;
+        const duration = audio.duration;
+        
+        if (duration) {
+            seekSlider.value = (current / duration) * 100;
+            currTime.textContent = formatTime(current);
+            totalTime.textContent = formatTime(duration);
+        }
+    });
+
+    seekSlider.addEventListener("input", () => {
+        const time = (seekSlider.value / 100) * audio.duration;
+        audio.currentTime = time;
+    });
+
+    function formatTime(seconds) {
+        const min = Math.floor(seconds / 60);
+        const sec = Math.floor(seconds % 60);
+        return min + ":" + (sec < 10 ? "0" : "") + sec;
+    }
+</script>
+
+
+        <!-- BUTTON BACK TO BACKGROUND -->
+        <div class="back-container">
+            <a href="background.html" class="back-btn">← Back to Background</a>
+        </div>
+    </div>
+
+    <!-- BUTTON BACK TO TOP -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'});" id="backToTop" title="Go to top">↑</button>
+
+    <footer>
+        <p style="margin: 0;">&copy; 2026 Fiona Arabela Anak Welly | Student ID: 2024278378 | Last Updated: 25 November 2026</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR LOADING TRANSITION & BACK TO TOP -->
+    <script>
+        // 1. Loading Transition
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const transition = document.getElementById('page-transition');
+                if(transition) {
+                    transition.style.opacity = '0';
+                    setTimeout(function() { transition.style.display = 'none'; }, 500); 
+                }
+            }, 800); 
+        });
+
+        document.querySelectorAll('nav a, .nav-btn, .btn-link, .back-btn, .btn-click-fav').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href') && this.getAttribute('href') !== '#') {
+                    e.preventDefault(); 
+                    const targetUrl = this.href;
+                    const transition = document.getElementById('page-transition');
+transition.style.display = 'flex';
+                    transition.style.opacity = '1';
+                    setTimeout(function() { window.location.href = targetUrl; }, 800); 
+                }
+            });
+        });
+
+        // 2. Back to Top Button
+        window.onscroll = function() {
+            var btn = document.getElementById("backToTop");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>

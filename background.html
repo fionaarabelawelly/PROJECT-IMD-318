@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arrisya's World | Background</title>
+    <link rel="icon" type="image/jpg" href="abc.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap');
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-image: url('sw20.avif'); 
+            background-attachment: fixed; background-size: cover; background-position: center;
+            margin: 0; padding: 0; 
+        }
+
+        /* ================= TRANSITION LOADING ================= */
+        #page-transition {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #FFF9E6; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 999999;
+            transition: opacity 0.5s ease;
+        }
+        .loading-sunflower { font-size: 100px; animation: spin 1.5s linear infinite; }
+        .loading-text { font-family: 'Playfair Display', serif; color: #222; font-size: 24px; margin-top: 20px; letter-spacing: 1px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* ================= HEADER & NAV ================= */
+        header {
+            background-color: rgba(255, 249, 230, 0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; align-items: center; padding: 20px 0 10px 0; position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .logo-container span { font-size: 30px; }
+        .logo-container h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #222; margin: 0; }
+        .header-divider { width: 80%; height: 2px; background-color: #FFD700; margin-bottom: 15px; }
+        nav { margin-bottom: 10px; display: flex; gap: 30px; }
+        nav a { color: #333; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; padding-bottom: 5px; font-family: Arial; transition: 0.3s;}
+        nav a:hover, nav a.active { color: #C2185B; border-bottom: 2px solid #C2185B; }
+
+        .main-container { 
+            background-color: rgba(255, 255, 255, 0.95); width: 75%; max-width: 900px;
+            margin: 40px auto; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .page-title { font-family: 'Playfair Display', serif; font-size: 36px; color: #222; text-align: center; border-bottom: 3px solid #FFD700; padding-bottom: 10px; margin-bottom: 30px;}
+        
+        .profile-header { display: flex; align-items: center; justify-content: center; gap: 30px; margin-bottom: 30px;}
+        .profile-img { width: 250px; height: 250px; border-radius: 50%; object-fit: cover; border: 5px solid #FFD700; box-shadow: 0 5px 15px rgba(0,0,0,0.2);}
+        
+        .daily-quote {
+            background-color: #ffffff; border-left: 5px solid #C2185B; padding: 20px; border-radius: 5px;
+            font-style: italic; font-family: 'Playfair Display', serif; font-size: 18px; color: #333; text-align: center; margin-bottom: 40px;
+        }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: #222; margin-top: 40px; margin-bottom: 15px; border-left: 5px solid #FFD700; padding-left: 15px;}
+        p { color: #444; line-height: 1.8; font-size: 16px; text-align: justify;}
+
+        /* KUCHING PHOTO */
+        .city-img { display: block; margin: 20px auto; width: 320px; height:200px; border-radius: 10px; border: 4px solid #FFD700; box-shadow: 0 5px 15px rgba(0,0,0,0.2);}
+        .kuching photo card {
+             box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease; 
+        }
+
+        /* DAILY ROUTINE */
+        .routine-gallery { display: flex; justify-content: center; gap: 20px; margin: 20px 0; flex-wrap: wrap;}
+        .routine-gallery img { width: 180px; height: 180px; object-fit: contain; background-color: #f0f0f0; border-radius: 10px; border: 3px solid #FFD700; padding: 5px; }
+        .daily-routine card {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;
+        }
+
+       /* PERSONALITY SECTION (3 SECTION) */
+        .personality-grid { display: flex; gap: 20px; justify-content: center; margin-top: 20px; flex-wrap: wrap;}
+        .personality-card { 
+            background-color: white; border: 2px solid #FFD700; border-radius: 15px; padding: 25px 20px; width: 230px; text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;
+        }
+        .personality-card:hover { transform: translateY(-10px); }
+        .personality-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid #C2185B; margin: 0 auto 15px auto; display: block;}
+        .personality-card h4 { color: #222; font-size: 20px; margin-top: 0; margin-bottom: 10px;}
+        .personality-card p { font-size: 14px; text-align: center; color: #555;}
+
+        /* SKILLS & TALENTS */
+        .skills-grid { display: flex; gap: 20px; justify-content: center; margin-top: 20px; flex-wrap: wrap;}
+        .skill-card { 
+            background-color: #ffffff; border-left: 2px solid #FFD700; border-radius: 10px; padding: 20px; width: 250px; text-align: left;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.3s ease;
+        }
+        .skill-card img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; float: left; margin-right: 15px; border: 2px solid #222;}
+        .skill-card h4 { margin: 0 0 5px 0; color: #C2185B; font-size: 18px;}
+        .skill-card p { margin: 0; font-size: 14px;}
+
+        /* DID YOU KNOW (FUN FACTS) */
+        .fun-facts { background-color: white; border: 2px dashed #FFD700; padding: 25px; border-radius: 10px; list-style-type: none; }
+        .fun-facts li { margin-bottom: 20px; font-size: 16px; position: relative; padding-left: 40px; line-height: 1.6;}
+        .fun-facts li::before { content: "💡"; position: absolute; left: 0; top: 2px; font-size: 20px;}
+
+        /* GOAL AND ACHIVEMENTS */
+        .fun-facts { background-color: white; border: 2px dashed #FFD700; padding: 25px; border-radius: 10px; list-style-type: none; }
+        .fun-facts li { margin-bottom: 20px; font-size: 16px; position: relative; padding-left: 40px; line-height: 1.6;}
+
+        .contact-box { background-color: #FDF5E6; color: white; padding: 20px; border-radius: 10px; text-align: center; margin-top: 30px;}
+        .contact-box a { color: #FFD700; text-decoration: none; font-weight: bold; }
+
+        /*  CLICK HERE FAVOURITES BOX */
+        .click-fav-box {
+            background-color: #FFF9E6; border: 3px dashed #C2185B; border-radius: 15px;
+            padding: 30px; text-align: center; margin-top: 50px;
+        }
+        .click-fav-box h3 { font-family: 'Playfair Display', serif; color: #C2185B; font-size: 28px; margin-top: 0;}
+        .btn-click-fav {
+            display: inline-block; background-color: #222; color: #FFD700; padding: 15px 40px;
+            text-decoration: none; font-size: 16px; font-weight: bold; border-radius: 5px; margin-top: 15px; transition: 0.3s;
+        }
+        .btn-click-fav:hover { background-color: #FFD700; color: #222; }
+
+        /*NEXT & PREV BUTTON */
+        .button-container { display: flex; justify-content: space-between; margin-top: 40px; border-top: 1px solid #ddd; padding-top: 30px;}
+        .nav-btn { background-color: #222; color: #FFD700; text-decoration: none; padding: 15px 30px; font-size: 14px; font-weight: bold; text-transform: uppercase; transition: 0.3s; border-radius: 5px; cursor: pointer; border: none;}
+        .nav-btn:hover { background-color: #FFD700; color: #222; }
+
+
+         /* ================= SKILLS & FUN FACTS BOX ================= */
+.skill-card, .fun-facts {
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hover Effect */
+}
+.skill-card:hover, .fun-facts:hover {
+    transform: translateY(-5px); /* Box little bit  go up */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ================= GOALS & CONTACT BOX ================= */
+.goals-box, .contact-box-new {
+    background-color: #ffffff; /* White */
+    border: 1px solid #FFD700;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    position: relative; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.goals-box:hover, .contact-box-new:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Sunflower Icon at corner */
+.goals-box::before, .contact-box-new::before {
+    content: "🌻";
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    font-size: 30px;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+/* Username colour */
+.contact-box-new a {
+    color: #C2185B; /* Pink Red Colour*/
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.contact-box-new a:hover {
+    color: #FFD700; /* hover Change when hover */
+}
+
+/* ================= EXTRA IMPROVEMENTS ================= */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+    /* FOOTER */
+        footer { background-color: rgba(20, 20, 20, 0.95); color: #ffffff; text-align: center; padding: 15px; font-size: 13px; font-family: Arial; margin-top: 40px;}
+    </style>
+</head>
+<body>
+
+
+</style>
+</head>
+<body>
+
+    <!-- TRANSITION LOADING SCREEN -->
+    <div id="page-transition">
+        <div class="loading-sunflower">🌻</div>
+        <h2 class="loading-text">Loading Arrisya World...</h2>
+    </div>
+
+    <header>
+        <div class="logo-container"><span>🌻</span><h1>Arrisya's World</h1><span>🌻</span></div>
+        <div class="header-divider"></div>
+  <nav>
+            <a href="index.html">Home</a>
+            <a href="background.html" class="active">Background</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html">Experience</a>
+            <a href="gallery.html">Gallery</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <h1 class="page-title">Get to Know Arrisya🌻</h1>
+        
+        <div class="profile-header">
+            <img src="ac3.jpg" alt="Arrisya" class="profile-img">
+            <div>
+                <h2 style="border:none; padding:0; margin-top:0;">Biography🌼</h2>
+                <p style="text-align: left;"><b>Name:</b> Arrisya Carmen Anak Michael<br><b>Age:</b> 20 Years Old<br><b>Origin:</b> Kuching, Sarawak</p>
+            </div>
+        </div>
+
+        <div class="daily-quote">
+            "Collect moments, not things. Every day is a new page in your story🦋."
+        </div>
+
+        <h2>🌎Her Story & Where She Lives</h2>
+        <p>Arrisya was born and raised in the beautiful city of Kuching, Sarawak. Known for its rich culture and delicious food, Kuching holds a special place in her heart.</p>
+        <img src="kuching2.jpg" alt="Kuching City" class="city-img">
+        <img src="kuchingsiang.jpg" alt="Kuching during the day" class="city-img">
+
+        <p style="text-align: center; font-style: italic; color: #777;">The beautiful city of Kuching.</p>
+
+        <h2>🌈Her Daily Routine</h2>
+        <p>Her day starts at 6:30 AM with a warm cup of tea and a romance novel. After classes, she plays badminton. At night, she unwinds by watching action movies.</p>
+        <div class="routine-gallery">
+            <img src="ngeteh.jpg" alt="Tea Routine">
+            <img src="badminton2.jpg" alt="Badminton Routine">
+            <img src="watchingmovie2.jpg" alt="Movie Routine">
+        </div>
+
+        <h2>Her Personality🌟</h2>
+        <div class="personality-grid">
+            <div class="personality-card">
+                <img src="personality.jpg" alft="Characteristics" class="personality-img">
+                <h4>😊 Characteristics</h4>
+                <p>Cheerful and warm-hearted. She naturally brings positive energy to any room and loves making people smile.</p>
+            </div>
+            <div class="personality-card">
+                <img src="strenghts.jpg" alt="Strengths" class="personality-img">
+                <h4>💪 Strengths</h4>
+                <p>Dedicated and resilient. Once she sets a goal, she works tirelessly to achieve it, balancing her studies and hobbies perfectly.</p>
+            </div>
+            <div class="personality-card">
+                <img src="weak.jpg" alt="Weakness" class="personality-img">
+                <h4>🙁 Weakness</h4>
+                <p>She can be overly critical of herself and sometimes finds it hard to say 'no' when friends ask for help.</p>
+            </div>
+        </div>
+
+        <h2>Skills & Talents🏸</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <img src="badminton4.jpg" alt="Badminton">
+                <h4>🏸Sports</h4>
+                <p> Highly skilled in badminton.In 2022, she represented her school and won a district-level tournament!🤩</p>
+            </div>
+            <div class="skill-card">
+                <img src="cook.jpg" alt="Cooking">
+                <h4>👨‍🍳 Culinary</h4>
+                <p>An excellent cook! She worked part-time as a chef and can whip up a delicious meal effortlessly.</p>
+            </div>
+        </div>
+
+        <h2>Fun Facts About Her🧚‍♀️</h2>
+        <ul class="fun-facts">
+            <li><b>Did you know?</b> She can finish a whole season of an action movie series in just one weekend!</li>
+            <li><b>Did you know?</b> She loves the smell of rain but absolutely hates getting her shoes wet.</li>
+            <li><b>Did you know?</b> She talks to her plants when she thinks no one is watching.</li>
+            <li><b>Did you know?</b> Despite loving tea, she has never tried coffee in her life!</li>
+        </ul>
+
+ <h2>Goals & Achievements🎓</h2>
+<!-- NEW GOALS BOX -->
+<div class="goals-box">
+    <p>Arrisya's biggest goal is to graduate with flying colours and build a successful career. One of her proudest achievements was representing her school in a district-level badminton tournament and winning the championship with her team!🤩</p>
+    <p>She also successfully balanced her studies while working part-time as a chef, proving her excellent time management skills.</p>
+</div>
+
+<h2>🎀Contact Information🎀</h2>
+<!-- NEW CONTACT BOX -->
+<div class="contact-box-new">
+    <p>📞 <b>Phone:</b> 017-654 4970</p>
+    <p>📸 <b>Instagram:</b> <a href="https://www.instagram.com/cytllo1" target="_blank">@cytllo1</a></p>
+    <p>🎵 <b>TikTok:</b> <a href="https://www.tiktok.com/@esmlnhygoo" target="_blank">@esmlnhygoo</a></p>
+</div>
+
+        <div class="click-fav-box">
+            <h3>✨ Discover Her Favourites ✨</h3>
+            <p style="text-align: center;">Find out what food, movies, games, and music she loves the most!</p>
+            <a href="favourite.html" class="btn-click-fav">Click Here →</a>
+        </div>
+
+        <div class="button-container">
+            <a href="index.html" class="nav-btn">← Prev: Home</a>
+            <a href="education.html" class="nav-btn">Next: Education →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p style="margin: 0; text-align: center;">&copy; 2026 Fiona Arabela Anak Welly | Student ID: 2024278378 | Last Updated: 25 November 2026</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR LOADING TRANSITION -->
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const transition = document.getElementById('page-transition');
+                if(transition) {
+                    transition.style.opacity = '0';
+                    setTimeout(function() { transition.style.display = 'none'; }, 500); 
+                }
+            }, 800); 
+        });
+
+        document.querySelectorAll('nav a, .nav-btn, .btn-link, .back-btn, .btn-click-fav').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href') && this.getAttribute('href') !== '#') {
+                    e.preventDefault(); 
+                    const targetUrl = this.href;
+                    const transition = document.getElementById('page-transition');
+                    transition.style.display = 'flex';
+                    transition.style.opacity = '1';
+                    setTimeout(function() { window.location.href = targetUrl; }, 800); 
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+       
+

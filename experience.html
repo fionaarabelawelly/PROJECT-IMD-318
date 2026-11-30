@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arrisya's World | Experience</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap');
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-image: url('sw6.avif'); 
+            background-attachment: fixed; background-size: cover; background-position: center;
+            margin: 0; padding: 0; 
+        }
+
+        /* ================= SKRIN TRANSISI LOADING ================= */
+        #page-transition {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #FFF9E6; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 999999;
+            transition: opacity 0.5s ease;
+        }
+        .loading-sunflower { font-size: 100px; animation: spin 1.5s linear infinite; }
+        .loading-text { font-family: 'Playfair Display', serif; color: #222; font-size: 24px; margin-top: 20px; letter-spacing: 1px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* ================= HEADER & NAV (SAMA MACAM PAGE LAIN) ================= */
+        header {
+            background-color: rgba(255, 249, 230, 0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; align-items: center; padding: 20px 0 10px 0; position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .logo-container span { font-size: 30px; }
+        .logo-container h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #222; margin: 0; }
+        .header-divider { width: 80%; height: 2px; background-color: #FFD700; margin-bottom: 15px; }
+        nav { margin-bottom: 10px; display: flex; gap: 30px; }
+        nav a { color: #333; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; padding-bottom: 5px; font-family: Arial; transition: 0.3s;}
+        nav a:hover, nav a.active { color: #C2185B; border-bottom: 2px solid #C2185B; }
+
+        .main-container { 
+            background-color: rgba(255, 255, 255, 0.95); width: 75%; max-width: 1000px;
+            margin: 40px auto; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .page-title { font-family: 'Playfair Display', serif; font-size: 36px; color: #222; text-align: center; border-bottom: 3px solid #FFD700; padding-bottom: 10px; margin-bottom: 30px;}
+        .intro-text { text-align: center; font-style: italic; color: #666; margin-bottom: 40px;}
+
+        /* ================= EXPERIENCE SECTIONS (MOVING BOX) ================= */
+        .exp-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            
+            /* WHITE COLOR WITH CUTTING BORDER */
+            background-color: #ffffff; 
+            padding: 25px;
+            border-radius: 15px;
+            border: 3px dashed #FFD700; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: left;
+            
+            /* TRANSITION FOR HOVER MOVING */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        /* EFECT WHEN MOUSE MOVE (ZOOM & SHADOW) */
+        .exp-section:hover {
+            transform: scale(1.03); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
+        }
+
+        /* ZIG-ZAG BOX */
+        .exp-section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .exp-img {
+            width: 300px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 3px solid #222; 
+        }
+.exp-text { flex: 1; }
+        .exp-text h3 { margin-top: 0; color: #C2185B; font-size: 22px; font-family: 'Playfair Display', serif;}
+        .exp-text p { margin-bottom: 5px; line-height: 1.6;}
+
+        /* BUTTONS (PREV & NEXT) */
+        .button-container { display: flex; justify-content: space-between; margin-top: 60px; border-top: 1px solid #ddd; padding-top: 30px; font-family: Arial, sans-serif;}
+        .nav-btn { background-color: #222; color: #FFD700; text-decoration: none; padding: 15px 30px; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; border-radius: 3px;}
+        .nav-btn:hover { background-color: #FFD700; color: #222; }
+
+        /* ================= EXTRA IMPROVEMENTS ================= */
+
+/* Better sizing for all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+ 
+        /* FOOTER */
+        footer { background-color: rgba(20, 20, 20, 0.95); color: #ffffff; text-align: center; padding: 15px; font-size: 13px; font-family: Arial; margin-top: 40px;}
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN TRANSITION LOADING -->
+    <div id="page-transition">
+        <div class="loading-sunflower">🌻</div>
+        <h2 class="loading-text">Loading Arrisya World...</h2>
+    </div>
+
+    <header>
+        <div class="logo-container"><span>🌻</span><h1>Arrisya's World</h1><span>🌻</span></div>
+        <div class="header-divider"></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="background.html">Background</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html" class="active">Experience</a>
+            <a href="gallery.html">Gallery</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <h1 class="page-title">Life Experiences</h1>
+        
+        <p class="intro-text">Beyond the classroom, these are the memorable experiences that shaped Arrisya's life.</p>
+
+        <!-- EXPERIENCE 1: BADMINTON -->
+        <div class="exp-section">
+            <img src="winner.jpg" alt="Badminton Tournament" class="exp-img">
+            <div class="exp-text">
+                <h3>🏆 District Badminton Tournament</h3>
+                <p>In 2022, Arrisya represented her school in the district-level badminton tournament. She and her team trained tirelessly for months. Through hard work and great teamwork, they managed to win the championship! It was one of the proudest moments of her life.</p>
+            </div>
+        </div>
+
+        <!-- EXPERIENCE 2: PROGRAME OUTREACH IMD317 -->
+        <div class="exp-section">
+            <img src="outreach.jpg" alt="IMD317 Outreach Program" class="exp-img">
+            <div class="exp-text">
+                <h3>📚 IMD317 Outreach Program</h3>
+                <p>Arrisya was actively involved in a community outreach program for her IMD317 subject, held at Little Caliphs Kota Samarahan. She served as the <b>Food Committee (AJK Makanan)</b>. This experience taught her the true meaning of teamwork, event management, and the joy of giving back to the community through fun educational activities for children.</p>
+            </div>
+        </div>
+
+        <!-- EXPERIENCE 3: VOLUNTEER -->
+        <div class="exp-section">
+            <img src="river.jpg" alt="Volunteer Work" class="exp-img">
+            <div class="exp-text">
+                <h3>🤝 Community Volunteer Program</h3>
+                <p>She loves giving back to the community. In 2023, she joined a volunteer program to clean up the local river and educate children about recycling. Seeing the smiles on the kids' faces made all the hard work worth it.</p>
+            </div>
+        </div>
+
+        <!-- EXPERIENCE 4: CHEFF -->
+        <div class="exp-section">
+            <img src="cheff.jpg" alt="Chef Experience" class="exp-img">
+            <div class="exp-text">
+                <h3>👨‍🍳 Part-Time Restaurant Chef</h3>
+<p>During her long semester break, she took on a challenging role as a part-time chef at a local restaurant. This experience taught her how to work efficiently under pressure, manage food safety, and cooperate with a fast-paced kitchen team. It was exhausting, but she loved seeing customers enjoy the food she prepared.</p>
+            </div>
+        </div>
+
+        <!-- JAVASCRIPT BUTTON -->
+        <div style="text-align: center; margin-top: 40px;">
+            <button onclick="alert('What an inspiring journey!🤩')" style="padding: 12px 30px; cursor: pointer; background-color: #222; color: #FFD700; border: none; border-radius: 3px; font-size: 16px; font-weight: bold; font-family: Arial, sans-serif;"
+        onmouseover="this.style.backgroundColor='#FFD700'; this.style.color='#222';" 
+        onmouseout="this.style.backgroundColor='#222'; this.style.color='#FFD700';">
+    Click Me
+</button>
+
+        </div>
+
+        <!-- PREVIOUS & NEXT BUTTONS -->
+        <div class="button-container">
+            <a href="education.html" class="nav-btn">← Prev: Education</a>
+            <a href="gallery.html" class="nav-btn">Next: Gallery →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p style="margin: 0; text-align: center;">&copy; 2026 Fiona Arabela Anak Welly | Student ID: 2024278378 | Last Updated: 25 November 2026</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR LOADING TRANSITION -->
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const transition = document.getElementById('page-transition');
+                if(transition) {
+                    transition.style.opacity = '0';
+                    setTimeout(function() { transition.style.display = 'none'; }, 500); 
+                }
+            }, 800); 
+        });
+
+        document.querySelectorAll('nav a, .nav-btn, .btn-link, .back-btn, .btn-click-fav').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href') && this.getAttribute('href') !== '#') {
+                    e.preventDefault(); 
+                    const targetUrl = this.href;
+                    const transition = document.getElementById('page-transition');
+                    transition.style.display = 'flex';
+                    transition.style.opacity = '1';
+                    setTimeout(function() { window.location.href = targetUrl; }, 800); 
+                }
+            });
+        });
+    </script>
+</body>
+</html>
